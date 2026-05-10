@@ -1,0 +1,43 @@
+{
+  "name": "ai-chatbot",
+  "version": "1.0.0",
+  "description": "AI Chatbot Desktop App",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build-win": "electron-builder --win",
+    "build-mac": "electron-builder --mac",
+    "build-linux": "electron-builder --linux"
+  },
+  "build": {
+    "appId": "com.yourname.aichatbot",
+    "productName": "AI Chat Bot",
+    "icon": "ai.png",
+    "files": [
+      "**/*",
+      "!node_modules/.cache",
+      "!*.zip"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "ai.png"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "ai.png"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "ai.png"
+    }
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "electron": "^29.0.0",
+    "electron-builder": "^24.13.0"
+  }
+}
